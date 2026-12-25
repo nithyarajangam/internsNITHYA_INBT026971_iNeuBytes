@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WoWcart | Modern E-Commerce Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#home" class="logo">WoW<span>cart</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">&#9776;</button>
+      <nav id="navLinks" class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#offers">Offers</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#enquiry">Enquiry</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-content">
+        <p class="badge">New Season Collection 2026</p>
+        <h1>Upgrade Your Everyday Lifestyle</h1>
+        <p class="hero-sub">
+          Discover curated electronics, minimalist fashion, and smart home essentials at unbeatable prices.
+        </p>
+        <div class="hero-buttons">
+          <a href="#products" class="btn btn-primary">Shop Featured</a>
+          <a href="#enquiry" class="btn btn-outline">Product Enquiry</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About the Store -->
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div>
+          <h2>About WoWcart</h2>
+          <p>
+            Founded in Chennai, WoWcart brings together quality-tested products from trusted makers.
+            Our mission is to make online shopping simple, transparent, and fast with doorstep delivery
+            and dedicated customer support.
+          </p>
+          <div class="stats">
+            <div class="stat-box"><strong>15K+</strong><span>Happy Customers</span></div>
+            <div class="stat-box"><strong>500+</strong><span>Products</span></div>
+            <div class="stat-box"><strong>24/7</strong><span>Support</span></div>
+          </div>
+        </div>
+        <div class="about-card">
+          <h3>Why Shop With Us?</h3>
+          <ul>
+            <li>100% genuine products with manufacturer warranty</li>
+            <li>Easy 7-day returns & secure checkout</li>
+            <li>Fast delivery across India</li>
+            <li>Dedicated pre-purchase product enquiry support</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Categories -->
+    <section id="categories" class="section bg-light">
+      <div class="container">
+        <h2 class="section-title">Shop by Category</h2>
+        <div class="card-grid four-col">
+          <article class="category-card">
+            <div class="icon">🎧</div>
+            <h3>Audio & Tech</h3>
+            <p>Headphones, smartwatches, and everyday gadgets.</p>
+          </article>
+          <article class="category-card">
+            <div class="icon">👕</div>
+            <h3>Fashion</h3>
+            <p>Comfortable, modern apparel for work and weekends.</p>
+          </article>
+          <article class="category-card">
+            <div class="icon">🏠</div>
+            <h3>Home Living</h3>
+            <p>Minimalist decor, lamps, and smart organizers.</p>
+          </article>
+          <article class="category-card">
+            <div class="icon">🎒</div>
+            <h3>Accessories</h3>
+            <p>Backpacks, wallets, and travel essentials.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Products (8 Products with Real Images) -->
+    <section id="products" class="section">
+      <div class="container">
+        <h2 class="section-title">Featured Products</h2>
+        <p class="section-sub">Explore our top-rated picks across tech, fashion, home living, and accessories.</p>
+        <div class="card-grid four-col">
+
+          <article class="product-card">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80" alt="Pulse Wireless Headphones" loading="lazy" />
+              <span class="cat-badge">Audio & Tech</span>
+            </div>
+            <div class="product-body">
+              <h3>Pulse Wireless Headphones</h3>
+              <p>Active noise cancellation with 40-hour battery life.</p>
+              <div class="price-row">
+                <span class="price">₹2,999</span>
+                <span class="old-price">₹4,499</span>
+              </div>
+              <a href="#enquiry" class="btn btn-primary btn-sm btn-block enquire-btn" data-product="Audio & Tech">Enquire Now</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=600&q=80" alt="Urban Laptop Backpack" loading="lazy" />
+              <span class="cat-badge">Accessories</span>
+            </div>
+            <div class="product-body">
+              <h3>Urban Laptop Backpack</h3>
+              <p>Water-resistant 22L bag with padded 15.6" sleeve.</p>
+              <div class="price-row">
+                <span class="price">₹1,499</span>
+                <span class="old-price">₹2,199</span>
+              </div>
+              <a href="#enquiry" class="btn btn-primary btn-sm btn-block enquire-btn" data-product="Accessories">Enquire Now</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80" alt="Nordic LED Desk Lamp" loading="lazy" />
+              <span class="cat-badge">Home Living</span>
+            </div>
+            <div class="product-body">
+              <h3>Nordic LED Desk Lamp</h3>
+              <p>3 brightness modes with touch dimmer and USB port.</p>
+              <div class="price-row">
+                <span class="price">₹1,199</span>
+                <span class="old-price">₹1,799</span>
+              </div>
+              <a href="#enquiry" class="btn btn-primary btn-sm btn-block enquire-btn" data-product="Home Living">Enquire Now</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80" alt="Chrono Minimal Watch" loading="lazy" />
+              <span class="cat-badge">Audio & Tech</span>
+            </div>
+            <div class="product-body">
+              <h3>Chrono Minimal Watch</h3>
+              <p>All-day comfort strap with scratch-resistant glass.</p>
+              <div class="price-row">
+                <span class="price">₹2,299</span>
+                <span class="old-price">₹3,499</span>
+              </div>
+              <a href="#enquiry" class="btn btn-primary btn-sm btn-block enquire-btn" data-product="Audio & Tech">Enquire Now</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" alt="AeroRun Sports Sneakers" loading="lazy" />
+              <span class="cat-badge">Fashion</span>
+            </div>
+            <div class="product-body">
+              <h3>AeroRun Sports Sneakers</h3>
+              <p>Breathable mesh upper with cushioned running sole.</p>
+              <div class="price-row">
+                <span class="price">₹2,499</span>
+                <span class="old-price">₹3,999</span>
+              </div>
+              <a href="#enquiry" class="btn btn-primary btn-sm btn-block enquire-btn" data-product="Fashion">Enquire Now</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=600&q=80" alt="Polarized Sunglasses" loading="lazy" />
+              <span class="cat-badge">Accessories</span>
+            </div>
+            <div class="product-body">
+              <h3>Polarized Sunglasses</h3>
+              <p>Lightweight UV400 protection frame for daily wear.</p>
+              <div class="price-row">
+                <span class="price">₹899</span>
+                <span class="old-price">₹1,499</span>
+              </div>
+              <a href="#enquiry" class="btn btn-primary btn-sm btn-block enquire-btn" data-product="Accessories">Enquire Now</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80" alt="Essential Cotton Tee" loading="lazy" />
+              <span class="cat-badge">Fashion</span>
+            </div>
+            <div class="product-body">
+              <h3>Essential Cotton Tee</h3>
+              <p>100% combed cotton with relaxed everyday fit.</p>
+              <div class="price-row">
+                <span class="price">₹699</span>
+                <span class="old-price">₹999</span>
+              </div>
+              <a href="#enquiry" class="btn btn-primary btn-sm btn-block enquire-btn" data-product="Fashion">Enquire Now</a>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <div class="product-img-wrap">
+              <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=600&q=80" alt="Artisan Ceramic Mug" loading="lazy" />
+              <span class="cat-badge">Home Living</span>
+            </div>
+            <div class="product-body">
+              <h3>Artisan Ceramic Mug</h3>
+              <p>Matte-finish stoneware mug (350ml), microwave safe.</p>
+              <div class="price-row">
+                <span class="price">₹449</span>
+                <span class="old-price">₹699</span>
+              </div>
+              <a href="#enquiry" class="btn btn-primary btn-sm btn-block enquire-btn" data-product="Home Living">Enquire Now</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section id="offers" class="offer-banner">
+      <div class="container offer-content">
+        <div>
+          <p class="offer-tag">Limited Time Deal</p>
+          <h2>Flat 30% Off on First Order!</h2>
+          <p>Use code <strong>WELCOME30</strong> or submit an enquiry for bulk student & corporate discounts.</p>
+        </div>
+        <a href="#enquiry" class="btn btn-light">Claim Offer</a>
+      </div>
+    </section>
+
+    <!-- Customer Testimonials -->
+    <section id="testimonials" class="section bg-light">
+      <div class="container">
+        <h2 class="section-title">What Our Customers Say</h2>
+        <div class="card-grid three-col">
+          <blockquote class="testimonial-card">
+            <p>"Fast delivery to Chennai and the headphones sound amazing for the price. Totally worth it!"</p>
+            <footer>— Priya S., Chennai</footer>
+          </blockquote>
+          <blockquote class="testimonial-card">
+            <p>"I used the enquiry form to ask about laptop bag sizes and got a helpful reply the same day."</p>
+            <footer>— Karthik R., Coimbatore</footer>
+          </blockquote>
+          <blockquote class="testimonial-card">
+            <p>"Clean website, smooth ordering, and the desk lamp looks super minimal on my study table."</p>
+            <footer>— Ananya M., Bengaluru</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Enquiry Form -->
+    <section id="enquiry" class="section">
+      <div class="container enquiry-wrapper">
+        <h2 class="section-title">Product Enquiry Form</h2>
+        <p class="section-sub">Have a question about pricing, stock, or bulk orders? Send us a message.</p>
+
+        <form id="enquiryForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="customerName">Customer Name *</label>
+              <input type="text" id="customerName" placeholder="Enter your full name" />
+              <small class="error-msg" id="nameError"></small>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" placeholder="example@mail.com" />
+              <small class="error-msg" id="emailError"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" placeholder="10-digit mobile number" />
+              <small class="error-msg" id="phoneError"></small>
+            </div>
+            <div class="form-group">
+              <label for="category">Product / Category *</label>
+              <select id="category">
+                <option value="">-- Select Category --</option>
+                <option value="Audio & Tech">Audio & Tech</option>
+                <option value="Fashion">Fashion</option>
+                <option value="Home Living">Home Living</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+              <small class="error-msg" id="categoryError"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" rows="4" placeholder="Tell us what you're looking for..."></textarea>
+            <small class="error-msg" id="messageError"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Submit Enquiry</button>
+          <p class="success-msg" id="successMsg"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Contact & Google Maps -->
+    <section id="contact" class="section bg-light">
+      <div class="container contact-grid">
+        <div>
+          <h2>Visit or Contact Us</h2>
+          <p><strong>Address:</strong> 42 Anna Salai, T. Nagar, Chennai, Tamil Nadu 600017</p>
+          <p><strong>Email:</strong> support@wowcart.in</p>
+          <p><strong>Phone:</strong> +91 98765 43210</p>
+          <p><strong>Hours:</strong> Mon – Sat, 9:30 AM – 7:30 PM IST</p>
+        </div>
+        <div class="map-box">
+          <iframe
+            title="WoWcart Store Location"
+            src="https://www.google.com/maps?q=T.+Nagar,+Chennai,+Tamil+Nadu&output=embed"
+            width="100%"
+            height="280"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; 2026 WoWcart. Built by Nithya R (INBT026971) — iNeuBytes Web Development Task 1.</p>
+      <div class="footer-links">
+        <a href="#home">Top</a>
+        <a href="#products">Products</a>
+        <a href="#enquiry">Enquiry</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
