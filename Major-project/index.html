@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WoWcart EMS | Full-Stack E-Commerce Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">WoW<span>cart</span> <small>EMS</small></a>
+      <div class="nav-right">
+        <span id="currentUserBadge" class="user-badge hidden"></span>
+        <button id="logoutBtn" class="btn btn-outline-sm hidden">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- Auth Screen (Login / Register) -->
+    <section id="authSection" class="auth-section">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button id="loginTab" class="tab-btn active">Login</button>
+          <button id="registerTab" class="tab-btn">Register</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form">
+          <h2>Sign In to WoWcart</h2>
+          <p class="muted">Choose a role to access your dashboard.</p>
+          <div class="form-group">
+            <label for="loginRole">Role</label>
+            <select id="loginRole">
+              <option value="customer">Customer</option>
+              <option value="reseller">Reseller</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" required placeholder="Enter email" />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" required placeholder="Enter password" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Login</button>
+          <p class="error-msg" id="loginError"></p>
+
+          <div class="demo-creds">
+            <strong>Demo Accounts (Password: <code>123456</code>)</strong>
+            <button type="button" class="chip" onclick="fillDemo('customer')">Customer</button>
+            <button type="button" class="chip" onclick="fillDemo('reseller')">Reseller</button>
+            <button type="button" class="chip" onclick="fillDemo('admin')">Admin</button>
+          </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="registerForm" class="auth-form hidden">
+          <h2>Create Account</h2>
+          <div class="form-group">
+            <label for="regRole">Register As</label>
+            <select id="regRole">
+              <option value="customer">Customer</option>
+              <option value="reseller">Reseller</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="regName">Full Name</label>
+            <input type="text" id="regName" required placeholder="Your name" />
+          </div>
+          <div class="form-group">
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" required minlength="6" placeholder="Min 6 characters" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Register</button>
+          <p class="error-msg" id="registerError"></p>
+          <p class="success-msg" id="registerSuccess"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- CUSTOMER DASHBOARD -->
+    <section id="customerDashboard" class="dashboard hidden">
+      <div class="dash-header">
+        <h1>Customer Dashboard</h1>
+        <p class="muted">Browse products, manage your cart, and track your orders.</p>
+      </div>
+
+      <div class="dash-controls">
+        <input type="text" id="custSearch" placeholder="Search products..." />
+        <select id="custCategoryFilter">
+          <option value="All">All Categories</option>
+        </select>
+      </div>
+
+      <div id="custProductGrid" class="product-grid"></div>
+
+      <div class="grid-two mt-2">
+        <div class="panel">
+          <h3>Shopping Cart</h3>
+          <div id="custCartList"></div>
+          <div class="cart-footer">
+            <strong>Total: <span id="custCartTotal">₹0</span></strong>
+            <button id="placeOrderBtn" class="btn btn-primary">Place Order</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>My Order History</h3>
+          <div id="custOrdersList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESELLER DASHBOARD -->
+    <section id="resellerDashboard" class="dashboard hidden">
+      <div class="dash-header">
+        <h1>Reseller Dashboard</h1>
+        <p class="muted">Manage your listed products, stock, and customer orders.</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card"><span class="stat-label">Listed Products</span><strong id="resStatProducts">0</strong></div>
+        <div class="stat-card"><span class="stat-label">Total Stock Units</span><strong id="resStatStock">0</strong></div>
+        <div class="stat-card"><span class="stat-label">Orders Received</span><strong id="resStatOrders">0</strong></div>
+        <div class="stat-card"><span class="stat-label">Sales Revenue</span><strong id="resStatRevenue">₹0</strong></div>
+      </div>
+
+      <div class="grid-two mt-2">
+        <div class="panel">
+          <h3 id="prodFormTitle">Add New Product</h3>
+          <form id="resellerProductForm">
+            <input type="hidden" id="editProdId" />
+            <div class="form-group">
+              <label for="prodName">Product Name</label>
+              <input type="text" id="prodName" required placeholder="e.g. Bluetooth Speaker" />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prodCategory">Category</label>
+                <select id="prodCategory"></select>
+              </div>
+              <div class="form-group">
+                <label for="prodPrice">Price (₹)</label>
+                <input type="number" id="prodPrice" min="1" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="prodStock">Stock Qty</label>
+                <input type="number" id="prodStock" min="0" required />
+              </div>
+              <div class="form-group">
+                <label for="prodImg">Image URL</label>
+                <input type="url" id="prodImg" placeholder="https://..." />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="prodDesc">Description</label>
+              <textarea id="prodDesc" rows="2" required placeholder="Short product description"></textarea>
+            </div>
+            <div class="btn-row">
+              <button type="submit" class="btn btn-primary">Save Product</button>
+              <button type="button" id="cancelEditBtn" class="btn btn-outline-sm hidden">Cancel</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>Customer Orders</h3>
+          <div id="resellerOrdersList"></div>
+        </div>
+      </div>
+
+      <div class="panel mt-2">
+        <h3>Product Inventory</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="resellerProductTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="adminDashboard" class="dashboard hidden">
+      <div class="dash-header">
+        <h1>Admin Dashboard</h1>
+        <p class="muted">Platform-wide management for users, categories, products, and orders.</p>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card"><span class="stat-label">Total Users</span><strong id="admStatUsers">0</strong></div>
+        <div class="stat-card"><span class="stat-label">Total Products</span><strong id="admStatProducts">0</strong></div>
+        <div class="stat-card"><span class="stat-label">Total Orders</span><strong id="admStatOrders">0</strong></div>
+        <div class="stat-card"><span class="stat-label">Platform Revenue</span><strong id="admStatRevenue">₹0</strong></div>
+      </div>
+
+      <div class="grid-two mt-2">
+        <div class="panel">
+          <h3>Manage Categories</h3>
+          <form id="categoryForm" class="inline-form">
+            <input type="text" id="newCategoryName" required placeholder="New category name" />
+            <button type="submit" class="btn btn-primary">Add</button>
+          </form>
+          <div id="adminCategoriesList" class="chip-list mt-1"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Registered Users</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Email</th><th>Role</th><th>Action</th></tr>
+              </thead>
+              <tbody id="adminUsersTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel mt-2">
+        <h3>All Orders</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Order ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Update</th></tr>
+            </thead>
+            <tbody id="adminOrdersTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="footer">
+    <p>&copy; 2026 WoWcart E-Commerce Management System. Built by Nithya R (INBT026971) — iNeuBytes Major Project.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
