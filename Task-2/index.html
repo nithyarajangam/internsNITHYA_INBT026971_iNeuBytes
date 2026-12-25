@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WoWcart | Product Catalog & Shopping Cart</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#catalog" class="logo">WoW<span>cart</span></a>
+      <nav class="nav-links">
+        <a href="#catalog">Catalog</a>
+        <a href="#cart-section">Cart</a>
+        <a href="#checkout-section">Checkout</a>
+      </nav>
+      <button class="cart-toggle-btn" id="cartToggleBtn" aria-label="Go to Cart">
+        🛒 Cart <span class="cart-badge" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero / Search Banner -->
+    <section class="hero-strip">
+      <div class="container">
+        <h1>WoWcart Product Catalog</h1>
+        <p>Browse, search, filter by category, and manage your shopping cart with live Local Storage saving.</p>
+        <div class="controls-bar">
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products (e.g., headphones, watch, sneakers)..."
+            aria-label="Search products"
+          />
+          <select id="categoryFilter" aria-label="Filter by category">
+            <option value="All">All Categories</option>
+            <option value="Audio & Tech">Audio & Tech</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Home Living">Home Living</option>
+            <option value="Accessories">Accessories</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog Grid -->
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Available Products</h2>
+          <span id="resultCount" class="result-count">8 products</span>
+        </div>
+        <div id="productGrid" class="product-grid">
+          <!-- Products rendered dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Shopping Cart & Order Summary -->
+    <section id="cart-section" class="section bg-light">
+      <div class="container">
+        <h2 class="section-title">Your Shopping Cart</h2>
+        <div class="cart-layout">
+          <div id="cartItems" class="cart-items-box">
+            <!-- Cart items rendered dynamically -->
+          </div>
+
+          <aside class="summary-card">
+            <h3>Order Summary</h3>
+            <div class="summary-row">
+              <span>Items</span>
+              <span id="summaryItems">0</span>
+            </div>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="summarySubtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+              <span>Shipping</span>
+              <span id="summaryShipping">₹0</span>
+            </div>
+            <hr />
+            <div class="summary-row total-row">
+              <span>Total</span>
+              <span id="summaryTotal">₹0</span>
+            </div>
+            <a href="#checkout-section" class="btn btn-primary btn-block">Proceed to Checkout</a>
+            <button id="clearCartBtn" class="btn btn-outline-danger btn-block">Clear Cart</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Checkout Form & Order Confirmation -->
+    <section id="checkout-section" class="section">
+      <div class="container checkout-wrap">
+        <h2 class="section-title">Checkout</h2>
+        <form id="checkoutForm" class="checkout-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="custName">Full Name *</label>
+              <input type="text" id="custName" placeholder="Enter your full name" />
+              <small class="error-msg" id="custNameError"></small>
+            </div>
+            <div class="form-group">
+              <label for="custEmail">Email Address *</label>
+              <input type="email" id="custEmail" placeholder="example@mail.com" />
+              <small class="error-msg" id="custEmailError"></small>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="custPhone">Phone Number *</label>
+              <input type="tel" id="custPhone" placeholder="10-digit mobile number" />
+              <small class="error-msg" id="custPhoneError"></small>
+            </div>
+            <div class="form-group">
+              <label for="paymentMethod">Payment Method *</label>
+              <select id="paymentMethod">
+                <option value="">-- Select Method --</option>
+                <option value="UPI">UPI</option>
+                <option value="Credit / Debit Card">Credit / Debit Card</option>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+              </select>
+              <small class="error-msg" id="paymentError"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="custAddress">Shipping Address *</label>
+            <textarea id="custAddress" rows="3" placeholder="House no., street, city, pincode"></textarea>
+            <small class="error-msg" id="custAddressError"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Place Order</button>
+        </form>
+
+        <div id="orderConfirmation" class="order-confirmation hidden">
+          <h3>Order Placed Successfully!</h3>
+          <p id="orderSummaryText"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Product Details Modal -->
+  <div id="productModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button id="closeModal" class="modal-close" aria-label="Close modal">&times;</button>
+      <div class="modal-content">
+        <img id="modalImg" src="" alt="" />
+        <div class="modal-info">
+          <span id="modalCategory" class="cat-badge-static"></span>
+          <h3 id="modalTitle"></h3>
+          <p id="modalDesc"></p>
+          <p class="modal-price" id="modalPrice"></p>
+          <p class="modal-stock" id="modalStock"></p>
+          <div class="qty-picker">
+            <label for="modalQty">Quantity:</label>
+            <input type="number" id="modalQty" min="1" max="10" value="1" />
+          </div>
+          <button id="modalAddBtn" class="btn btn-primary btn-block">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 WoWcart. Built by Nithya R (INBT026971) — iNeuBytes Web Development Task 2.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
