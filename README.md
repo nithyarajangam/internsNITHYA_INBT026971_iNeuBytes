@@ -1,6 +1,6 @@
 iNeuBytes Web Development Internship (VIIP)
 
-- Name:Nithya R
+- Name: Nithya R
 - Regd No: INBT026971
 - Course ID: WBINB10A26
 - Domain: Web Development
